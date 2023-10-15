@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. The version number refers to the version printed in Lua chat for the control unit/ECU, not the one displayed on the screen in offline mode.
 
+## 1.4.1 - 2023-10-14
+
+### Fixed
+* When running a route in floor mode, it now adds single quotation marks around the route name so it supports spaces in the name.
+* Fix altitude hold not functioning consistently while in manual control.
+* When in manual mode and in atmosphere, lateral engines now work to counter lateral drift.
+
+### Removed
+* Command `route-set-all-margins` and `route-set-all-max-speeds` (use `route-set-pos-option`)
+
 ## 1.4.0 - 2023-10-08
 
 ### Added
@@ -391,4 +401,3 @@ The script now also works well on tiny constructs (commonly known as AWP [Articu
 ### Added
 
 * And optional data bank named "Settings" is supported. If not present, it falls back to the route data bank.
-
