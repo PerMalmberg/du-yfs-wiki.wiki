@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. The version number refers to the version printed in Lua chat for the control unit/ECU, not the one displayed on the screen in offline mode.
 
+## 1.5.0 - 2023-10-xx
+
+### Added
+* New setting `autoBrakeAngle` to control at what angle offset from the intended path brakes automatically engage.
+* Press "G" (Lua binding "gear"), to engage auto parking.
+  * New setting `parkMaxSpeed` to set maximum parking speed.
+* Auto-dock/undock (EXPERIMENTAL)
+  * Press `CTRL + SHIFT + G` to perform an undocking operation.
+    * New setting `parkMargin` to control the margin of the parking route.
+    * New setting `parkVertDist` to control how much to move vertically during the undocking.
+    * New setting `parkForwardDist` to control how much forward to move during the undocking.
+  * New setting `parkUseGates` to control if gates should be controlled during the auto-dock/park operation.
+  * Press `SHIFT + G` to automatically return to a saved parking position and run the undocking procedure in reverse.
+
+### Fixed
+* Corrected some broken math that had went unnoticed since pre v1.0.
+* Fixed manual movement quirks introduced in 1.4.1. Oops!
+
+### Changed
+* Code size reduction
+* If a key that can't be loaded exist on a data bank, the script will now log that and continue loading remaining keys instead of showing the red "script error" message in the control unit widget.
+
 ## 1.4.1 - 2023-10-14
 
 ### Fixed
@@ -401,3 +423,4 @@ The script now also works well on tiny constructs (commonly known as AWP [Articu
 ### Added
 
 * And optional data bank named "Settings" is supported. If not present, it falls back to the route data bank.
+
