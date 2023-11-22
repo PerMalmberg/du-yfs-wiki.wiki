@@ -457,4 +457,3 @@ The script now also works well on tiny constructs (commonly known as AWP [Articu
 ### Added
 
 * And optional data bank named "Settings" is supported. If not present, it falls back to the route data bank.
-
